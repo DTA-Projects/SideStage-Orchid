@@ -62,6 +62,11 @@ local entries={Nfl={},College={}}
 local label={Nfl='loading',College='loading'}
 local updated={}
 local startTime=os.time()
+local leagues={}
+function Initialize()
+ if (SKIN:GetVariable('NFLTeams') or ''):find('%w') then table.insert(leagues,'Nfl') end
+ if (SKIN:GetVariable('CollegeTeams') or ''):find('%w') then table.insert(leagues,'College') end
+end
 function failed(k)
  if entries[k] then label[k]='download failed' entries[k]={} end
 end
@@ -87,7 +92,8 @@ end
 function Update()
  local now=os.time()
  local rows,errors={},{}
- for _,k in ipairs({'Nfl','College'}) do
+ if #leagues==0 then return 'Right-click > Edit skin to add teams, then refresh.' end
+ for _,k in ipairs(leagues) do
   if label[k]=='loading' and now-startTime>25 then label[k]='timeout' end
   if label[k]=='' and now-updated[k]>300 then label[k]='stale' end
   if label[k]~='' then

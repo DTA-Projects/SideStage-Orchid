@@ -124,10 +124,27 @@ For 4K, edit [ClockWeather1600.ini](SideStageOrchid4k/ClockWeather/ClockWeather1
 - **Weather** — [ClockWeather800.ini](SideStageOrchid/ClockWeather/ClockWeather800.ini) uses New York as an example. Change the city label and the latitude and longitude in the forecast URL. Refresh the skin. [Open-Meteo](https://open-meteo.com/) receives those coordinates every 15 minutes.
 - **Strips** — Use the arrows to cycle through network and uptime, focus timer, stopwatch, week calendar, quick links, log clocks, storage, trends and stereo levels. Select football in setup or under Rainmeter’s Football variants. To switch back, load Network1120.ini.
 - **Quick links** - The ChatGPT button launches the Windows ChatGPT desktop app. If your installation uses a different app ID, run `Get-StartApps -Name ChatGPT` in PowerShell and replace the ID after `shell:AppsFolder\` in your QuickLinks INI.
-- **Football** — Edit NFLTeams and CollegeTeams in [Football1120.ini](SideStageOrchid/Football/Football1120.ini). Separate ESPN abbreviations with spaces. The college list starts empty. The ticker depends on ESPN scoreboard availability.
+- **Football** - [Choose your teams](#choose-your-football-teams) before using the ticker. Both lists start empty.
 - **Music** — Spotify and YouTube can both supply the current Windows media session. The 48-band visualizer follows system output. If artwork is missing, check that the app exposes playback controls to Windows.
 - **Mixer** — Click a channel label to mute, scroll to adjust, or drag its slider. Discord may show IDLE until it has an audio session. Focus a fullscreen or borderless game while it plays audio for automatic detection. Add executable names to [Games.txt](SideStageOrchid/Mixer/Games.txt), one per line, for manual matching.
 - **Hardware** — Start MSI Afterburner with CPU and GPU usage and temperature monitoring enabled. The reader can also use HWiNFO gadget data. Windows fallback readings can differ from Afterburner and unavailable temperatures show dashes.
+
+### Choose your football teams
+
+The 1080p and 4K tickers ship with no favorites. Add at least one team to see games.
+
+1. Load the Football strip, right-click it and select **Edit skin**. You can also open the installed file directly. Use [Football1120.ini](SideStageOrchid/Football/Football1120.ini) for 1080p or [Football2240.ini](SideStageOrchid4k/Football/Football2240.ini) for 4K.
+2. Find your team in ESPN's [NFL directory](https://www.espn.com/nfl/teams) or [college football directory](https://www.espn.com/college-football/teams). Open the team page and look for the short code after `/name/` in its address. For example, `/name/dal/` gives `DAL`. You can also check the abbreviation on the [NFL scoreboard](https://www.espn.com/nfl/scoreboard) or [college scoreboard](https://www.espn.com/college-football/scoreboard).
+3. Under `[Variables]`, enter the codes after `NFLTeams=` or `CollegeTeams=`. Separate codes with spaces. Leave either line empty to skip that league.
+
+Example with two NFL teams and no college teams
+
+```ini
+NFLTeams=DAL MIA
+CollegeTeams=
+```
+
+4. Save the file, then right-click the ticker and select **Refresh skin**. Only games on the current ESPN scoreboards appear. Keep a copy of your two settings before replacing the skin during an upgrade.
 
 ## Firefox theme
 
