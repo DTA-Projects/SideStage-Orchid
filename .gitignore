@@ -1,0 +1,12 @@
+Thumbs.db
+Desktop.ini
+.DS_Store
+**/DownloadFile/
+**/OrchidReadings.txt
+**/Levels.txt
+**/Request.txt
+**/ListedOnly.txt
+*.log
+*.bak
+*.zip
+*.xpi

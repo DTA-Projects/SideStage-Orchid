@@ -1,0 +1,5 @@
+*.ini -text
+*.lua -text
+*.ps1 -text
+*.cs -text
+*.txt -text
