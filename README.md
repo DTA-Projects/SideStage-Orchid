@@ -17,7 +17,7 @@ Designed for a landscape 1920 × 1080 display at 100% scaling with no taskbar on
 
 | Window or widget | X | Y | Width | Height |
 |---|---:|---:|---:|---:|
-| Firefox / YouTube | 0 | 0 | 1120 | 760 |
+| Firefox (YouTube) / Spotify | 0 | 0 | 1120 | 760 |
 | Discord / ChatGPT | 1120 | 0 | 800 | 900 |
 | Switchable strip | 0 | 760 | 1120 | 50 |
 | Hardware | 0 | 810 | 1120 | 50 |
@@ -25,7 +25,42 @@ Designed for a landscape 1920 × 1080 display at 100% scaling with no taskbar on
 | Mixer | 624 | 860 | 496 | 220 |
 | Clock and weather | 1120 | 900 | 800 | 180 |
 
-Snap Discord and ChatGPT into the same zone and use **Win + Page Up / Page Down** to cycle between them with FancyZones window switching enabled.
+### Restore and switch windows with FancyZones
+
+1. Open **PowerToys → FancyZones**. Apply the two-zone Canvas layout above to your second display.
+2. Under **Window behavior**, enable **Move newly created windows to the last known zone** and turn off **Move newly created windows to the current active monitor** for this setup.
+3. Hold **Shift** and drag each window by its title bar until its zone highlights. Drop Firefox and Spotify into the left zone, then Discord and ChatGPT into the right zone.
+4. Focus a window and press **Win + Page Up** or **Win + Page Down** to cycle through windows snapped to that zone. Fully quit and reopen the apps to test automatic placement.
+
+For on-demand use, start PowerToys at sign-in and open the four apps as needed. If switching fails even though the windows look aligned, Shift-drag both windows into the same zone again. [PowerToys Workspaces](https://learn.microsoft.com/en-us/windows/powertoys/workspaces) can restore window positions without snapping them, and [FancyZones switching](https://learn.microsoft.com/en-us/windows/powertoys/fancyzones) requires snapped windows.
+
+### Fix Discord opening past the right edge
+
+If Discord already fits, skip this step. On the tested setup, Discord saved a width of 940 pixels for the 800-pixel zone. The following workaround restored the window controls and keyboard switching.
+
+1. Quit Discord from the system tray. Press **Win + R**, enter `%AppData%\discord`, and back up `settings.json`.
+2. Edit the existing file. Merge the keys below into the top-level object, updating existing keys in place. Keep unrelated settings and check the commas between entries.
+
+```json
+{
+  "MIN_WIDTH": 800,
+  "MIN_HEIGHT": 500,
+  "IS_MAXIMIZED": false,
+  "IS_MINIMIZED": false,
+  "WINDOW_BOUNDS": {
+    "x": 3040,
+    "y": 0,
+    "width": 800,
+    "height": 900
+  }
+}
+```
+
+Discord uses desktop coordinates. This example assumes the second display starts at (1920, 0), so the right zone starts at **1920 + 1120 = 3040**. For another arrangement, add the zone’s local X and Y to the second display’s desktop origin.
+
+Save and reopen Discord using its normal shortcut. Check that the close button is visible and test switching with ChatGPT. Repeat after quitting and reopening Discord.
+
+These settings are unofficial and may be rewritten or ignored after an update. To undo the edit, quit Discord and restore your backup.
 
 ## Make it yours
 
