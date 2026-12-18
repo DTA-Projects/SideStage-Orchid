@@ -1,5 +1,7 @@
 # Orchid Suite
 
+> **Project moved.** Visit [DTA-Projects/Orchid-Suite](https://github.com/DTA-Projects/Orchid-Suite) for current downloads, themes and updates. This repository preserves the previous release.
+
 Orchid Suite is a Windows 11 dashboard for Rainmeter 5. Choose a home layout for media and chat or a work layout for three windows and a horizontal strip of tools. All three editions support the same settings and color themes. The original SideStage folder names keep existing Rainmeter paths working.
 
 ## Download and install
