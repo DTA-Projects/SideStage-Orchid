@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orchid | Timestamp</title><link rel="stylesheet" href="Orchid.css"></head>
+<body><header>ORCHID &nbsp; / &nbsp; WORK</header>
+<h1>Timestamp converter</h1>
+<p>Enter Unix seconds, 13-digit milliseconds ISO dates with time, or US dates with time (M/D/YYYY h:mm:ss AM). Dates without a zone use UTC. Fractions are truncated to milliseconds.</p>
+<form autocomplete="off">
+<label>Timestamp<input autofocus spellcheck="false" maxlength="80" placeholder="2026-12-17T18:42:15.1234567Z"></label>
+<button type="submit">Convert</button><button type="button" id="now">Use current time</button><button type="reset">Clear</button>
+</form>
+<div role="status"></div>
+<main hidden>
+<section><span>UTC</span><output></output><button>Copy UTC</button></section>
+<section><span>Local</span><output></output><button>Copy local</button></section>
+<section><span>Seconds</span><output></output><button>Copy seconds</button></section>
+<section><span>Milliseconds</span><output></output><button>Copy ms</button></section>
+</main>
+<script>
+function parseStamp(raw) {
+  const s = raw.trim();
+  if (/^-?\d{13}$/.test(s)) return Number(s);
+  if (/^-?\d{1,10}(?:\.\d{1,9})?$/.test(s)) {
+    const [sec, fraction=''] = s.replace(/^-/, '').split('.');
+    return (s[0]==='-' ? -1 : 1) * (Number(sec)*1000 + Number((fraction+'000').slice(0,3)));
+  }
+  const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d\d):(\d\d(?:\.\d{1,9})?)\s*(AM|PM)?\s*(UTC|Z)?$/i.exec(s);
+  if (us) {
+    const [,month,day,year,hour,minute,second,period] = us;
+    if (period && (+hour < 1 || +hour > 12)) return NaN;
+    const h = period ? +hour%12 + (period.toUpperCase()==='PM' ? 12 : 0) : +hour;
+    const pad = n=>String(n).padStart(2,'0');
+    return parseStamp(year+'-'+pad(month)+'-'+pad(day)+'T'+pad(h)+':'+minute+':'+second+'Z');
+  }
+  const m = /^(\d{4}-\d\d-\d\d)[T ](\d\d:\d\d:\d\d)(?:\.(\d{1,9}))?\s*(Z|UTC|[+-]\d\d:?\d\d)?$/i.exec(s);
+  if (!m || m[2].slice(0,2) > '23') return NaN;
+  const base = m[1]+'T'+m[2]+'.'+((m[3]||'')+'000').slice(0,3);
+  const day = Date.parse(base+'Z');
+  if (!Number.isFinite(day) || new Date(day).toISOString().slice(0,10)!==m[1]) return NaN;
+  return Date.parse(base+(!m[4] || /^(UTC|Z)$/i.test(m[4]) ? 'Z' : m[4]));
+}
+const form = document.querySelector('form'), field = form.querySelector('input');
+const results = document.querySelector('main'), msg = document.querySelector('[role=status]');
+const outputs = [...document.querySelectorAll('output')];
+function reset(){results.hidden=true; msg.textContent=''; outputs.forEach(el=>el.textContent='')}
+function convert(){
+  reset();
+  const ms = parseStamp(field.value);
+  if(!Number.isFinite(ms)){msg.textContent='Check the date, time zone or number of digits.'; return}
+  const date = new Date(ms);
+  const local = new Intl.DateTimeFormat('en-US',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',fractionalSecondDigits:3,hourCycle:'h23',timeZoneName:'shortOffset'}).format(date);
+  [date.toISOString(),local,String(ms/1000),String(ms)].forEach((value,i)=>outputs[i].textContent=value);
+  results.hidden=false;
+}
+form.onsubmit=e=>{e.preventDefault();convert()};
+form.onreset=field.oninput=reset;
+document.querySelector('#now').onclick=()=>{field.value=new Date().toISOString();convert()};
+results.querySelectorAll('button').forEach((btn,i)=>btn.onclick=async()=>{
+  try {await navigator.clipboard.writeText(outputs[i].textContent);msg.textContent='Copied.'}
+  catch {const r=document.createRange();r.selectNodeContents(outputs[i]);getSelection().removeAllRanges();getSelection().addRange(r);msg.textContent='Press Ctrl+C to copy the selected value.'}
+});
+</script></body></html>

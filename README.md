@@ -10,12 +10,42 @@ Choose one ZIP for your landscape display. Each archive contains one ready-to-co
 |---|---|---|
 | [1080p (1920 x 1080)](https://github.com/DTA-Projects/SideStage-Orchid/raw/refs/heads/main/downloads/SideStageOrchid.zip) | [SideStageOrchid](SideStageOrchid) | `Layout1120\Setup.ini` |
 | [4K (3840 x 2160)](https://github.com/DTA-Projects/SideStage-Orchid/raw/refs/heads/main/downloads/SideStageOrchid4k.zip) | [SideStageOrchid4k](SideStageOrchid4k) | `Layout2240\Setup.ini` |
+| [Work (4K at 150%)](https://github.com/DTA-Projects/SideStage-Orchid/raw/refs/heads/main/downloads/SideStageOrchidWork.zip) | [SideStageOrchidWork](SideStageOrchidWork) | `Setup\Setup.ini` |
 
 1. Install [Rainmeter 5](https://www.rainmeter.net/). [PowerToys](https://github.com/microsoft/PowerToys) is optional for window snapping.
 2. Open the downloaded ZIP in File Explorer. Drag the folder inside directly into `Documents\Rainmeter\Skins` or your custom Skins folder. If upgrading, back up your settings and move the previous copy out of Skins first.
 3. In Rainmeter, choose **Refresh all**. Expand the folder you copied and load the setup skin listed above. Follow the steps for your resolution below. Unload the other version before switching.
 
 If the same folder name appears twice in the path, move the inner folder directly into Skins. For example, the 4K setup file should be at `Skins\SideStageOrchid4k\Layout2240\Setup.ini`.
+
+## Work setup
+
+Use a landscape 3840 x 2160 display at 150% Windows scaling with no taskbar on that display. The four panels use 2560 x 240 logical pixels across the bottom. Keep Rainmeter at 100% skin zoom and allow per-skin zoom. Work uses built-in Rainmeter measures and Lua. It needs no Afterburner, PowerShell worker or third-party plugin.
+
+1. Load **SideStageOrchidWork > Setup > Setup.ini**. Drag setup fully onto the intended display. Wait for the display number to update.
+2. Click **Load panels** once, then **Align here**. Close setup. To reposition later, reopen setup and use **Align here** without reloading the panels.
+3. In FancyZones, create three side-by-side Canvas zones above the dashboard. Use the coordinate set matching the editor's canvas size. Shift-drag the apps into place.
+
+| Zone | Logical X, Y | Logical W x H | Physical X, Y | Physical W x H |
+|---|---|---|---|---|
+| OpenCode | 0, 0 | 720 x 1200 | 0, 0 | 1080 x 1800 |
+| Firefox | 720, 0 | 1120 x 1200 | 1080, 0 | 1680 x 1800 |
+| Teams | 1840, 0 | 720 x 1200 | 2760, 0 | 1080 x 1800 |
+| Dashboard (leave clear) | 0, 1200 | 2560 x 240 | 0, 1800 | 3840 x 360 |
+
+For manual placement, the panels start at logical Y 1200 with X positions 0 (Clock), 520 (Time), 1280 (Desk) and 2040 (System). These are relative to the target display. Each panel can also be loaded independently.
+
+### Work controls
+
+- **Clock** shows local time and date. Weather starts disabled. Use **Edit settings** to set a city, latitude and longitude, then change `WeatherOff=1` to `WeatherOff=0` and refresh. This sends the configured coordinates to Open-Meteo every 15 minutes for Fahrenheit conditions and daily highs and lows.
+- **Time** shows UTC, Unix seconds and four US clocks using modern US daylight saving rules. Click the Unix value to copy. **Convert timestamp** opens a local page in your default browser. It accepts Unix seconds, 13-digit milliseconds, ISO timestamps with seconds and US dates with time. Unzoned values use UTC. The page shows UTC, local, epoch seconds and milliseconds.
+- **Desk** switches between a Monday-first week, quick links, a scratchpad launcher and six KQL expressions. Click a range to copy it. Set Link1 through Link6 in `@Resources\Settings.inc` to trusted HTTPS URLs and refresh. Edit the button labels in `Desk\Desk.ini` if the destinations change.
+- **Scratchpad** opens a local browser page for non-sensitive reminders. Keep its tab open. The page has no save or sync feature, but browser session recovery may retain contents. Keep case data in approved systems. Neither local page reads your clipboard or sends input to a service.
+- **System** shows CPU, memory, disk space used, network throughput, uptime and the busiest reported GPU engine. An unavailable GPU counter may show zero. Change `DriveLetter` in settings to monitor another volume.
+
+Back up local settings outside the repository before upgrading. To remove Work, unload its panels and delete the installed `SideStageOrchidWork` folder.
+
+## Entertainment setup
 
 The mixer and hardware panels launch local Windows PowerShell helpers. The mixer compiles the included C# source locally. Review the files for your version before loading.
 
@@ -93,7 +123,8 @@ For 4K, edit [ClockWeather1600.ini](SideStageOrchid4k/ClockWeather/ClockWeather1
 
 - **Weather** — [ClockWeather800.ini](SideStageOrchid/ClockWeather/ClockWeather800.ini) uses New York as an example. Change the city label and the latitude and longitude in the forecast URL. Refresh the skin. [Open-Meteo](https://open-meteo.com/) receives those coordinates every 15 minutes.
 - **Strips** — Use the arrows to cycle through network and uptime, focus timer, stopwatch, week calendar, quick links, log clocks, storage, trends and stereo levels. Select football in setup or under Rainmeter’s Football variants. To switch back, load Network1120.ini.
-- **Football** — Edit NFLTeams and CollegeTeams in [Football1120.ini](SideStageOrchid/Football/Football1120.ini). Separate ESPN abbreviations with spaces. The ticker depends on ESPN scoreboard availability.
+- **Quick links** - The ChatGPT button launches the Windows ChatGPT desktop app. If your installation uses a different app ID, run `Get-StartApps -Name ChatGPT` in PowerShell and replace the ID after `shell:AppsFolder\` in your QuickLinks INI.
+- **Football** — Edit NFLTeams and CollegeTeams in [Football1120.ini](SideStageOrchid/Football/Football1120.ini). Separate ESPN abbreviations with spaces. The college list starts empty. The ticker depends on ESPN scoreboard availability.
 - **Music** — Spotify and YouTube can both supply the current Windows media session. The 48-band visualizer follows system output. If artwork is missing, check that the app exposes playback controls to Windows.
 - **Mixer** — Click a channel label to mute, scroll to adjust, or drag its slider. Discord may show IDLE until it has an audio session. Focus a fullscreen or borderless game while it plays audio for automatic detection. Add executable names to [Games.txt](SideStageOrchid/Mixer/Games.txt), one per line, for manual matching.
 - **Hardware** — Start MSI Afterburner with CPU and GPU usage and temperature monitoring enabled. The reader can also use HWiNFO gadget data. Windows fallback readings can differ from Afterburner and unavailable temperatures show dashes.

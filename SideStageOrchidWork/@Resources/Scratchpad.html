@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orchid | Scratchpad</title><link rel="stylesheet" href="Orchid.css"></head>
+<body><header>ORCHID &nbsp; / &nbsp; WORK</header>
+<h1>Scratchpad</h1><p>For non-sensitive reminders only. This page has no save or sync feature. Your browser may restore tab contents.</p>
+<textarea autofocus autocomplete="off" spellcheck="false" aria-label="Temporary reminders" placeholder="Write a reminder..."></textarea>
+<footer><span role="status">0 characters</span><button type="button">Clear notes</button></footer>
+<script>
+const pad = document.querySelector('textarea');
+function count(){document.querySelector('[role=status]').textContent = pad.value.length + ' characters'}
+pad.oninput = count;
+document.querySelector('button').onclick = () => {
+  if (pad.value && confirm('Clear all reminders in this tab?')) {pad.value = ''; count()}
+  pad.focus();
+};
+</script></body></html>
