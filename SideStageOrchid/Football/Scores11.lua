@@ -92,7 +92,7 @@ end
 function Update()
  local now=os.time()
  local rows,errors={},{}
- if #leagues==0 then return 'Right-click > Edit skin to add teams, then refresh.' end
+ if #leagues==0 then return 'Right-click > Edit Orchid Suite settings to add teams.' end
  for _,k in ipairs(leagues) do
   if label[k]=='loading' and now-startTime>25 then label[k]='timeout' end
   if label[k]=='' and now-updated[k]>300 then label[k]='stale' end

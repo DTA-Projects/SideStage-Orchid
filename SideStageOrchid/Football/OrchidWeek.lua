@@ -11,7 +11,7 @@ function Update()
  for i=0,6 do
   local when=noon+(i-today)*86400
   SKIN:Bang('!SetOption','Day'..i,'Text',os.date('%a  %d',when))
-  SKIN:Bang('!SetOption','Day'..i,'FontColor',i==today and '255,119,183' or (i>=5 and '228,157,222' or '255,242,250'))
+  SKIN:Bang('!SetOption','Day'..i,'FontColor',i==today and SKIN:GetVariable('SuiteAccent') or (i>=5 and SKIN:GetVariable('SuiteLilac') or SKIN:GetVariable('SuiteText')))
   SKIN:Bang('!SetOption','Day'..i,'StringStyle',i==today and 'Bold' or 'Normal')
  end
  return today

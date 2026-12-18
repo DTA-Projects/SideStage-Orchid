@@ -214,13 +214,6 @@ public static class Mixer {
  static void Loop(){
   Devices devices=null;
   try{
-   stage="GAMES";
-   foreach(string line in (File.Exists(PathFor("Games.txt")) ? File.ReadAllLines(PathFor("Games.txt")) : new string[]{"FalloutNV","Minecraft.Windows","javaw"})){
-    string key=Regex.Replace(line.Trim().ToLowerInvariant(),@"\.exe$","");
-    if(Regex.IsMatch(key,@"^[a-z0-9_.-]{1,50}$") && key!="game" && Array.IndexOf(fixedRows,key)<0)games.Add(key);
-   }
-   foreach(string key in new string[]{"sniperelite4_dx11","sniperelite4_dx12","sniperelite4"})if(!games.Contains(key))games.Add(key);
-   auto=!File.Exists(PathFor("ListedOnly.txt"));
    stage="COM"; devices=(Devices)new MMDevices();
    string last="",seq="";
    DateTime next=DateTime.MinValue,beat=next;
@@ -250,7 +243,36 @@ public static class Mixer {
    }
   }finally{Release(devices);}
  }
- public static void Start(string folder){
+ static string AppKey(string input){
+  string key=Normalize(Regex.Replace(input.Trim().ToLowerInvariant(),@"\.exe$",""));
+  if(!Regex.IsMatch(key,@"^[a-z0-9_.-]{1,50}$") || key=="master" || key=="game")return "";
+  return key;
+ }
+ static void Configure(string file){
+  var settings=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+  foreach(string raw in File.ReadAllLines(file)){
+   string line=raw.Trim();
+   int eq=line.IndexOf('=');
+   if(eq>0 && !line.StartsWith(";"))settings[line.Substring(0,eq).Trim()]=line.Substring(eq+1).Trim();
+  }
+  string[] rows={"master","spotify","discord","firefox"};
+  string value;
+  for(int i=1;i<4;i++){
+   if(settings.TryGetValue("MixerApp"+i,out value))rows[i]=AppKey(value);
+   if(rows[i]=="" || Array.IndexOf(rows,rows[i],0,i)>=0)throw new FormatException("MixerApp"+i);
+  }
+  fixedRows=rows;
+  games.Clear();
+  if(settings.TryGetValue("GameApps",out value)){
+   foreach(string item in value.Split(',')){
+    string key=AppKey(item);
+    if(key!="" && Array.IndexOf(fixedRows,key)<0 && !games.Contains(key))games.Add(key);
+   }
+  }
+  auto=!settings.TryGetValue("AutoDetectGames",out value) || value!="0";
+ }
+ public static void Start(string folder,string settingsFile){
+  Configure(settingsFile);
   dir=folder;
   Thread t=new Thread(new ThreadStart(delegate(){try{Loop();}catch(Exception e){try{Fail(e);}catch{}}})); t.SetApartmentState(ApartmentState.MTA); t.IsBackground=true; t.Start();t.Join();
  }

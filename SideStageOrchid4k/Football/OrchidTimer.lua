@@ -8,7 +8,7 @@ local function fmt(t)
 end
 function Initialize()
  focus=SKIN:GetVariable('TimerType')=='Focus'
- started=nil elapsed=0 limit=1500
+ started=nil elapsed=0 limit=60*math.max(1,math.min(999,math.floor(tonumber(SKIN:GetVariable('FocusMinutes')) or 25)))
 end
 function reset()
  started=nil elapsed=0

@@ -1,6 +1,6 @@
-# SideStage Orchid
+# Orchid Suite
 
-A Windows 11 second-monitor dashboard for Rainmeter 5. Keep a video on the left and chat on the right, with music controls, a volume mixer and system stats visible below. The matching Firefox theme uses orchid pink, peach and deep plum.
+Orchid Suite is a Windows 11 dashboard for Rainmeter 5. Choose a home layout for media and chat or a work layout for three windows and a horizontal strip of tools. All three editions support the same settings and color themes. The original SideStage folder names keep existing Rainmeter paths working.
 
 ## Download and install
 
@@ -17,6 +17,39 @@ Choose one ZIP for your landscape display. Each archive contains one ready-to-co
 3. In Rainmeter, choose **Refresh all**. Expand the folder you copied and load the setup skin listed above. Follow the steps for your resolution below. Unload the other version before switching.
 
 If the same folder name appears twice in the path, move the inner folder directly into Skins. For example, the 4K setup file should be at `Skins\SideStageOrchid4k\Layout2240\Setup.ini`.
+
+## Settings and themes
+
+Open setup and click **Edit settings**, or right-click any widget and choose **Edit Orchid Suite settings**. Save your changes in Notepad, then choose **Refresh all** in Rainmeter. The active file is `@Resources\Settings.inc` inside the installed edition by default.
+
+| Theme setting | Rainmeter colors |
+|---|---|
+| `Theme=Orchid` | Deep plum, pink and peach (default) |
+| `Theme=Glacier` | Midnight blue, cyan and ice blue |
+| `Theme=Ember` | Dark brown, copper and amber |
+
+Change the existing `Theme` line to switch palettes. The Firefox theme and the two local browser tools keep their own colors. To build a custom palette, copy an existing file under `@Resources\Themes`, rename it, edit the RGB values and set `Theme` to its name without `.inc`.
+
+| Setting | What to enter |
+|---|---|
+| `City`, `Latitude`, `Longitude` | Enter a city label and decimal coordinates, then set `WeatherOff=0` to enable Fahrenheit weather. Weather starts off. When enabled, Open-Meteo receives those coordinates every 15 minutes. |
+| `DriveLetter` | A volume such as `C:` for storage and system readings |
+| `NFLTeams`, `CollegeTeams` | [ESPN codes](#choose-your-football-teams) separated by spaces. Both lists start empty. |
+| `HomeLabel1` through `HomeLabel6`, `HomeLink1` through `HomeLink6` | Home shortcut labels and destinations. Slot 4 uses Windows Explorer to open the ChatGPT app by default. |
+| `Label1` through `Label6`, `Link1` through `Link6` | Work shortcut labels and destinations |
+| `FocusMinutes` | Initial focus duration in whole minutes, 1 through 999 |
+| `MixerApp1`, `MixerApp2`, `MixerApp3` | Three distinct audio process names, such as `spotify`, `discord` and `firefox`. Omit paths. Use letters, digits, dots, underscores or hyphens. Master and Game are reserved. |
+| `GameApps`, `AutoDetectGames` | Comma-separated process names. Set automatic detection to `0` for listed games only or `1` to also detect full-screen games. |
+
+Use trusted shortcut destinations only. Keep personal settings outside the public repository. The same settings format works in all editions. Only the widgets you load use their corresponding options.
+
+### Share a file across installations on one PC
+
+Each download works on its own. To share settings, copy one complete `Settings.inc` to `Skins\OrchidSuite.inc`. In each participating edition's `@Resources\Source.inc`, change the existing line to `SuiteSettings=#SKINSPATH#OrchidSuite.inc`. Refresh all. **Edit settings** now opens the shared file. To return to independent settings, restore `SuiteSettings=#@#Settings.inc`. Keep the same custom theme files in each participating edition.
+
+### Upgrade from earlier versions
+
+Back up your installed folder. Install the new folder and transfer your choices into the new settings template. Preserve the include line at the bottom. Copy any old football codes, weather coordinates and shortcut values. Convert lines from `Mixer\Games.txt` to a comma-separated `GameApps` value. If you used `ListedOnly.txt`, set `AutoDetectGames=0`. The new mixer reads these settings directly. For existing Work installs, transfer the values from your old settings file into the new template. Reapply the shared path in `Source.inc` after replacing an edition.
 
 ## Work setup
 
@@ -39,7 +72,7 @@ For manual placement, the panels start at logical Y 1200 with X positions 0 (Clo
 
 - **Clock** shows local time and date. Weather starts disabled. Use **Edit settings** to set a city, latitude and longitude, then change `WeatherOff=1` to `WeatherOff=0` and refresh. This sends the configured coordinates to Open-Meteo every 15 minutes for Fahrenheit conditions and daily highs and lows.
 - **Time** shows UTC, Unix seconds and four US clocks using modern US daylight saving rules. Click the Unix value to copy. **Convert timestamp** opens a local page in your default browser. It accepts Unix seconds, 13-digit milliseconds, ISO timestamps with seconds and US dates with time. Unzoned values use UTC. The page shows UTC, local, epoch seconds and milliseconds.
-- **Desk** switches between a Monday-first week, quick links, a scratchpad launcher and six KQL expressions. Click a range to copy it. Set Link1 through Link6 in `@Resources\Settings.inc` to trusted HTTPS URLs and refresh. Edit the button labels in `Desk\Desk.ini` if the destinations change.
+- **Desk** switches between a Monday-first week, quick links, a scratchpad launcher and six KQL expressions. Click a range to copy it. Use the Work shortcut settings to edit both destinations and labels.
 - **Scratchpad** opens a local browser page for non-sensitive reminders. Keep its tab open. The page has no save or sync feature, but browser session recovery may retain contents. Keep case data in approved systems. Neither local page reads your clipboard or sends input to a service.
 - **System** shows CPU, memory, disk space used, network throughput, uptime and the busiest reported GPU engine. An unavailable GPU counter may show zero. Change `DriveLetter` in settings to monitor another volume.
 
@@ -119,21 +152,20 @@ These settings are unofficial and may be rewritten or ignored after an update. T
 
 ## Make it yours
 
-For 4K, edit [ClockWeather1600.ini](SideStageOrchid4k/ClockWeather/ClockWeather1600.ini), [Football2240.ini](SideStageOrchid4k/Football/Football2240.ini) and [Games.txt](SideStageOrchid4k/Mixer/Games.txt) in the 4K folder. The network strip is [Network2240.ini](SideStageOrchid4k/Football/Network2240.ini). The links below point to the 1080p versions.
+Open [settings and themes](#settings-and-themes) to customize either home edition.
 
-- **Weather** — [ClockWeather800.ini](SideStageOrchid/ClockWeather/ClockWeather800.ini) uses New York as an example. Change the city label and the latitude and longitude in the forecast URL. Refresh the skin. [Open-Meteo](https://open-meteo.com/) receives those coordinates every 15 minutes.
-- **Strips** — Use the arrows to cycle through network and uptime, focus timer, stopwatch, week calendar, quick links, log clocks, storage, trends and stereo levels. Select football in setup or under Rainmeter’s Football variants. To switch back, load Network1120.ini.
-- **Quick links** - The ChatGPT button launches the Windows ChatGPT desktop app. If your installation uses a different app ID, run `Get-StartApps -Name ChatGPT` in PowerShell and replace the ID after `shell:AppsFolder\` in your QuickLinks INI.
+- **Strips** — Use the arrows to cycle through network and uptime, focus timer, stopwatch, week calendar, quick links, log clocks, storage, trends and stereo levels. Select football in setup or under Rainmeter’s Football variants. To switch back, load `Network1120.ini` or `Network2240.ini`.
+- **Quick links** - The ChatGPT button launches the Windows ChatGPT desktop app. If your installation uses a different app ID, run `Get-StartApps -Name ChatGPT` in PowerShell and replace the ID after `shell:AppsFolder\` in `HomeLink4`.
 - **Football** - [Choose your teams](#choose-your-football-teams) before using the ticker. Both lists start empty.
 - **Music** — Spotify and YouTube can both supply the current Windows media session. The 48-band visualizer follows system output. If artwork is missing, check that the app exposes playback controls to Windows.
-- **Mixer** — Click a channel label to mute, scroll to adjust, or drag its slider. Discord may show IDLE until it has an audio session. Focus a fullscreen or borderless game while it plays audio for automatic detection. Add executable names to [Games.txt](SideStageOrchid/Mixer/Games.txt), one per line, for manual matching.
+- **Mixer** — Click a channel label to mute, scroll to adjust, or drag its slider. Discord may show IDLE until it has an audio session. Focus a fullscreen or borderless game while it plays audio for automatic detection. Use `GameApps` in settings for manual matching.
 - **Hardware** — Start MSI Afterburner with CPU and GPU usage and temperature monitoring enabled. The reader can also use HWiNFO gadget data. Windows fallback readings can differ from Afterburner and unavailable temperatures show dashes.
 
 ### Choose your football teams
 
 The 1080p and 4K tickers ship with no favorites. Add at least one team to see games.
 
-1. Load the Football strip, right-click it and select **Edit skin**. You can also open the installed file directly. Use [Football1120.ini](SideStageOrchid/Football/Football1120.ini) for 1080p or [Football2240.ini](SideStageOrchid4k/Football/Football2240.ini) for 4K.
+1. Right-click a widget and select **Edit Orchid Suite settings**.
 2. Find your team in ESPN's [NFL directory](https://www.espn.com/nfl/teams) or [college football directory](https://www.espn.com/college-football/teams). Open the team page and look for the short code after `/name/` in its address. For example, `/name/dal/` gives `DAL`. You can also check the abbreviation on the [NFL scoreboard](https://www.espn.com/nfl/scoreboard) or [college scoreboard](https://www.espn.com/college-football/scoreboard).
 3. Under `[Variables]`, enter the codes after `NFLTeams=` or `CollegeTeams=`. Separate codes with spaces. Leave either line empty to skip that league.
 
@@ -144,7 +176,7 @@ NFLTeams=DAL MIA
 CollegeTeams=
 ```
 
-4. Save the file, then right-click the ticker and select **Refresh skin**. Only games on the current ESPN scoreboards appear. Keep a copy of your two settings before replacing the skin during an upgrade.
+4. Save the file, choose **Refresh all** and load the Football strip. Only games on the current ESPN scoreboards appear. Keep a copy of your two settings before replacing the skin during an upgrade.
 
 ## Firefox theme
 
@@ -155,3 +187,7 @@ For a temporary test, open `about:debugging#/runtime/this-firefox`, choose **Loa
 ## Remove
 
 Unload the skins in Rainmeter, then remove the installed `SideStageOrchid` or `SideStageOrchid4k` folder. The Firefox theme and FancyZones layout are managed separately.
+
+## License
+
+Orchid Suite is distributed under the [MIT License](LICENSE). A copy is included in each skin ZIP.

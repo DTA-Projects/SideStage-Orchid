@@ -1,7 +1,8 @@
 local labels={sniperelite4_dx11='Sniper Elite 4',sniperelite4_dx12='Sniper Elite 4',sniperelite4='Sniper Elite 4',master='Master',spotify='Spotify',discord='Discord',firefox='Firefox',game='Game',javaw='Java',falloutnv='New Vegas', ['minecraft.windows']='Minecraft'}
-local tint={'255,180,112','255,119,183','225,143,216','255,143,172','230,111,183'}
+local function palette() return {SKIN:GetVariable('SuiteGold'),SKIN:GetVariable('SuiteAccent'),SKIN:GetVariable('SuiteShine'),SKIN:GetVariable('SuiteRose'),SKIN:GetVariable('SuiteAlt')} end
+local tint
 local last,levels,token,drag,seq,path,started = {},{},nil,nil,0,nil,nil
-local dim='131,108,127'
+local dim
 local function set(id,k,v)
  local key=id..k
  if last[key]~=v then SKIN:Bang('!SetOption',id,k,tostring(v)) last[key]=v end
@@ -9,11 +10,11 @@ end
 local function paint(i)
  local v=levels[i]
  local on=v and v.p>=0
- local color=on and (v.m and '164,123,153' or tint[i]) or dim
+ local color=on and (v.m and SKIN:GetVariable('SuiteDim') or tint[i]) or dim
  local x=math.floor(500*(on and v.p or 0)/100+0.5)
  local id='Rail'..i
- set('Label'..i,'Text',v and (labels[v.key] or v.key:sub(1,12)) or ({'Master','Spotify','Discord','Firefox','Game'})[i])
- set('Label'..i,'FontColor',on and '255,242,250' or dim)
+ set('Label'..i,'Text',v and (labels[v.key] or v.key:sub(1,12)) or (i==1 and 'Master' or i==5 and 'Game' or SKIN:GetVariable('MixerApp'..(i-1)):sub(1,12)))
+ set('Label'..i,'FontColor',on and SKIN:GetVariable('SuiteText') or dim)
  set('Read'..i,'Text',on and (v.m and 'MUTE' or v.p..'%') or (v and v.p==-2 and 'IDLE' or '--'))
  set('Read'..i,'FontColor',color)
  set('Mute'..i,'Text',on and (v.m and 'OFF' or 'ON') or '--')
@@ -22,6 +23,8 @@ local function paint(i)
  set(id,'Shape3','Ellipse '..(x+12)..',25,10,10 | Fill Color '..color..' | StrokeWidth 0')
 end
 function Initialize()
+ tint=palette()
+ dim=SKIN:GetVariable('SuiteDim')
  path=SKIN:GetVariable('CURRENTPATH')
  started=os.time()
 end

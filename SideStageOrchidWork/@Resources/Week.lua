@@ -13,8 +13,8 @@ function Update()
     for i = 0, 6 do
         local id = 'Num' .. i
         SKIN:Bang('!SetOption', id, 'Text', os.date('%d', monday + i * 86400))
-        SKIN:Bang('!SetOption', id, 'FontColor', i == today and '255,119,183' or '255,242,250')
-        SKIN:Bang('!SetOption', id, 'SolidColor', i == today and '49,27,43' or '0,0,0,1')
+        SKIN:Bang('!SetOption', id, 'FontColor', i == today and SKIN:GetVariable('SuiteAccent') or SKIN:GetVariable('SuiteText'))
+        SKIN:Bang('!SetOption', id, 'SolidColor', i == today and SKIN:GetVariable('SuiteButton') or '0,0,0,1')
     end
     return 0
 end
